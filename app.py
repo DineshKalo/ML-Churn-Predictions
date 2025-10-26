@@ -548,7 +548,34 @@ def create_interface():
 # For Hugging Face Spaces
 demo = create_interface()
 
+def launch_app():
+    try:
+        # Check if running on Hugging Face Spaces
+        if os.environ.get('SPACE_ID') is not None:
+            print("🚀 Launching on Hugging Face Spaces...")
+            demo.launch(
+                server_name="0.0.0.0",
+                server_port=7860,
+                share=False,  # No public link needed on HF
+                show_error=True,
+                quiet=True
+            )
+        else:
+            print("🚀 Launching locally...")
+            demo.launch(
+                server_name="0.0.0.0",
+                server_port=7860,
+                share=False,  # Change to True if you want public link locally
+                show_error=True
+            )
+    except Exception as e:
+        print(f"❌ Launch failed: {e}")
+        # Fallback launch
+        demo.launch(server_name="0.0.0.0", server_port=7860, share=False)
+
+# Launch the application
 if __name__ == "__main__":
-    demo.launch(server_name="0.0.0.0", server_port=7860)
+    launch_app()
 else:
-    demo.launch(server_name="0.0.0.0", server_port=7860)
+    # For Hugging Face Spaces import
+    pass
