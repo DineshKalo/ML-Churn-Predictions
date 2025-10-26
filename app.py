@@ -723,4 +723,4 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Retail Churn Prediction") as demo:
 
 # Launch the interface
 if __name__ == "__main__":
-    demo.launch(share=True)
+    demo.launch()
