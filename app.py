@@ -556,7 +556,7 @@ def launch_app():
             demo.launch(
                 server_name="0.0.0.0",
                 server_port=7860,
-                share=False,  # No public link needed on HF
+                share=True,  # No public link needed on HF
                 show_error=True,
                 quiet=True
             )
@@ -565,13 +565,13 @@ def launch_app():
             demo.launch(
                 server_name="0.0.0.0",
                 server_port=7860,
-                share=False,  # Change to True if you want public link locally
+                share=True,  # Change to True if you want public link locally
                 show_error=True
             )
     except Exception as e:
         print(f"❌ Launch failed: {e}")
         # Fallback launch
-        demo.launch(server_name="0.0.0.0", server_port=7860, share=False)
+        demo.launch(server_name="0.0.0.0", server_port=7860, share=True)
 
 # Launch the application
 if __name__ == "__main__":
