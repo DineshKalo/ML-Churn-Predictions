@@ -20,8 +20,9 @@ except ImportError as e:
     torch = None
 
 try:
-    from pytorch_lightning import Trainer
-    from pytorch_lightning.callbacks import EarlyStopping, ModelCheckpoint
+    import lightning.pytorch as pl
+    from lightning.pytorch import Trainer
+    from lightning.pytorch.callbacks import EarlyStopping, ModelCheckpoint
     print("✅ PyTorch Lightning imported successfully")
 except ImportError as e:
     print(f"❌ PyTorch Lightning import failed: {e}")
