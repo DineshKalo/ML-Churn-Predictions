@@ -798,7 +798,7 @@ def create_interface():
                         value=GEMINI_API_KEY or "",
                         type="password",
                         placeholder="Enter your Google Gemini API key...",
-                        info="Get from: https://aistudio.google.com/app/apikey"
+                        
                     )
                     ipfs_api = gr.Textbox(
                         label="IPFS Blockchain API URL",
@@ -835,8 +835,8 @@ def create_interface():
                     training_plot = gr.Plot(label="Training Progress")
             
             with gr.Row():
-                model_metrics = gr.JSON(label="Model Performance Metrics")
-                feature_info = gr.JSON(label="Dataset Information")
+                model_metrics = gr.Textbox(label="Model Metrics", lines=3)
+                feature_info = gr.Textbox(label="Dataset Info", lines=3)
             
             train_btn.click(
                 fn=train_model,
