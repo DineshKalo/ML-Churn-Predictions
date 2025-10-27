@@ -819,7 +819,6 @@ def create_interface():
                         label="Upload Retail Data CSV",
                         file_types=[".csv"],
                         type="filepath",
-                        info="Upload retail dataset with Date, Product ID, Store ID, Units Sold, etc."
                     )
                     with gr.Row():
                         epochs_slider = gr.Slider(5, 50, value=20, step=5, label="Training Epochs")

@@ -9,7 +9,7 @@ numpy==1.24.3
 scikit-learn==1.3.0
 
 # Gradio UI
-gradio==3.45.0
+gradio==4.13.0
 
 # HTTP and API
 requests==2.31.0
